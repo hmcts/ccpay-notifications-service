@@ -51,7 +51,7 @@ public class NotificationController {
          @RequestHeader("Authorization") String authorization,
          @RequestHeader(required = false) MultiValueMap<String, String> headers,
          @Valid @RequestBody RefundNotificationEmailRequest request) {
-        log.info("recipientEmailAddress in request  for /email endpoint {}",request.getRecipientEmailAddress());
+        log.info("recipientEmailAddress in request  for /email endpoint");
         log.info("reference in request  for /email endpoint {}",request.getReference());
         notificationService.sendEmailNotification(request, headers);
         return new ResponseEntity<>("Notification sent successfully via email", HttpStatus.CREATED);
@@ -121,7 +121,7 @@ public class NotificationController {
         @RequestHeader("Authorization") String authorization,
         @RequestHeader(required = false) MultiValueMap<String, String> headers,
         @PathVariable("postcode") String postCode) {
-        log.info("Notification reference in GET endpoint /notifications/postcode-lookup {}", postCode);
+        log.info("Notification reference in GET endpoint /notifications/postcode-lookup");
         return new ResponseEntity<>(
              notificationService.getAddress(postCode),
             HttpStatus.OK
