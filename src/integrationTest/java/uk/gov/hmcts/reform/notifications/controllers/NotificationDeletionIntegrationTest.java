@@ -106,19 +106,19 @@ class NotificationDeletionIntegrationTest {
     }
 
     @Test
-    void deletesNotificationWhenCallerHasPaymentsRole() throws Exception {
-        saveNotification(REFERENCE, "deleted@example.com");
+    void rejectsUserWithPaymentsRole() throws Exception {
+        saveNotification(REFERENCE, "kept@example.com");
 
         mockMvc.perform(delete("/notifications/v2/{reference}", REFERENCE)
                 .header(AUTHORIZATION, "Bearer " + PAYMENTS_USER_TOKEN)
                 .header(SERVICE_HEADER, "Bearer disposer-token"))
-            .andExpect(status().isNoContent());
+            .andExpect(status().isForbidden());
 
-        assertThat(notificationsFor(REFERENCE)).isEmpty();
+        assertThat(notificationsFor(REFERENCE)).hasSize(1);
     }
 
     @Test
-    void rejectsUserWithoutPaymentsOrDisposerRole() throws Exception {
+    void rejectsUserWithoutDisposerRole() throws Exception {
         saveNotification(REFERENCE, "kept@example.com");
 
         mockMvc.perform(delete("/notifications/v2/{reference}", REFERENCE)

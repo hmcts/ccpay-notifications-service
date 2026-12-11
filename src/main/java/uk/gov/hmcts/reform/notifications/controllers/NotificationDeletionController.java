@@ -28,7 +28,7 @@ public class NotificationDeletionController {
         summary = "Delete notifications for a refund reference",
         description = "Deletes contact details and notifications for the refund reference. "
             + "Requires a service token for an authorised service, including disposer-fee-and-pay, "
-            + "and the payments role or the disposer-payment-user role. "
+            + "and the disposer-payment-user role. "
             + "Returns 204 when the reference has already been deleted."
     )
     @ApiResponse(responseCode = "204", description = "Notifications deleted, or none found for the reference")

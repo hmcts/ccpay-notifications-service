@@ -113,9 +113,7 @@ public class SpringSecurityConfiguration {
                     .hasAnyAuthority(AUTHORISED_REFUNDS_ROLE, AUTHORISED_REFUND_APPROVER)
                     .check(authentication, context.getRequest()))
                 .requestMatchers(HttpMethod.DELETE, "/notifications/v2/**")
-                .access((authentication, context) -> AuthorityAuthorizationManager
-                    .hasAnyAuthority(PAYMENTS_ROLE, DISPOSER_PAYMENT_USER_ROLE)
-                    .check(authentication, context.getRequest()))
+                .hasAuthority(DISPOSER_PAYMENT_USER_ROLE)
                 .requestMatchers(HttpMethod.DELETE, "/notifications/**")
                 .hasAuthority(PAYMENTS_ROLE)
                 .anyRequest().authenticated()
