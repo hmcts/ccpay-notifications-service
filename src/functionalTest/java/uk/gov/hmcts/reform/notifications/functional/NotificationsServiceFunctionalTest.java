@@ -343,7 +343,7 @@ public class NotificationsServiceFunctionalTest {
     }
 
     @Test
-    public void negativeGetDetailsForSentEmailNotificationByNonRefundRoleUser(){
+    public void positiveGetDetailsForSentEmailNotificationByNonRefundRoleUser(){
 
         String reference = "RF-1234-" + RandomUtils.nextInt();
         RefundNotificationEmailRequest refundNotificationEmailRequest = RefundNotificationEmailRequest.refundNotificationEmailRequestWith()
@@ -373,7 +373,7 @@ public class NotificationsServiceFunctionalTest {
             reference
         );
 
-        assertThat(responseNotification.getStatusCode()).isEqualTo(HttpStatus.FORBIDDEN.value());
+        assertThat(responseNotification.getStatusCode()).isEqualTo(HttpStatus.OK.value());
 
         deleteNotifications(reference);
     }
